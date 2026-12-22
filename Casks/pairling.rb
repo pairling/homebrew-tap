@@ -1,9 +1,9 @@
 cask "pairling" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.4.29"
-  sha256 arm:   "30fac5ee301ca8f800365811e084507676ad85bd5232708fd932fdd8968b1282",
-         intel: "f9e76803704c8f21c0e7303cc633ea9ec9930c8ad0c60174f95030d3fa4ca9ff"
+  version "0.4.30"
+  sha256 arm:   "02042a750e4f71eb1f0988525f510e21cbcabaddf3c0a9ada0815514073d278e",
+         intel: "1a93d7ad330d19b7d8cfa613509e5d58f333ba7b288eb6144df4a03b57b9178c"
 
   url "https://github.com/pairling/homebrew-tap/releases/download/v#{version}/Pairling-#{version}-#{arch}.dmg",
       verified: "github.com/pairling/homebrew-tap/"
@@ -22,10 +22,24 @@ cask "pairling" do
   app "Pairling.app"
   binary "#{appdir}/Pairling.app/Contents/Resources/runtime/bin/pairling"
 
-  zap trash: [
-    "~/Library/Application Support/Pairling",
-    "~/Library/Logs/Pairling",
-    "~/Library/Preferences/dev.pairling.safety.plist",
-    "~/.pairling/run",
-  ]
+  uninstall quit:       "dev.pairling.safety",
+            signal:     [
+              ["TERM", "dev.pairling.safety"],
+              ["TERM", "dev.pairling.automation"],
+            ],
+            on_upgrade: :signal
+
+  zap launchctl: [
+        "dev.pairling.automation",
+        "dev.pairling.companiond",
+        "dev.pairling.connectd",
+        "dev.pairling.ptybroker",
+      ],
+      trash:     [
+        "~/Library/Application Support/Pairling",
+        "~/Library/Caches/dev.pairling.safety",
+        "~/Library/Logs/Pairling",
+        "~/Library/Preferences/dev.pairling.safety.plist",
+        "~/.pairling/run",
+      ]
 end
