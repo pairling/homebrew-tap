@@ -1,9 +1,9 @@
 cask "pairling" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.4.45"
-  sha256 arm:   "a00445178e998139e261e90f9b010d2652cf272068c82a3496dbc35f945f2c41",
-         intel: "3136185b75843a717671e2c4881385ef1e35e803b0332204f7e1ecae8ad692f6"
+  version "0.4.47"
+  sha256 arm:   "e79434b39a4d8a9d58ac522c595cf4959c35eab8d8a978dc33a14ad1517fadd7",
+         intel: "040ccfaab27476c0c6f101d058d7553f76fe1e3b9398744ad526d02090931199"
 
   url "https://github.com/pairling/homebrew-tap/releases/download/v#{version}/Pairling-#{version}-#{arch}.dmg",
       verified: "github.com/pairling/homebrew-tap/"
